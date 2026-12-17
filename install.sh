@@ -2,7 +2,7 @@
 # =============================================================
 #  Установщик Minecraft Server Manager для Termux
 #  Одной командой:
-#  curl -fsSL https://raw.githubusercontent.com/USER/REPO/main/install.sh | bash
+#  curl -fsSL https://raw.githubusercontent.com/lclvv806-oss/MINSER/main/install.sh | bash
 # =============================================================
 set -euo pipefail
 

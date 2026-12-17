@@ -56,26 +56,26 @@
 
 ## Быстрая установка
 
-### 1. Подготовьте репозиторий
+### 1. Репозиторий уже настроен
 
-Залейте файлы в GitHub. Затем откройте `install.sh` и замените вверху три строки:
+В `install.sh` уже прописаны нужные значения:
 
 ```bash
-REPO_USER="YOUR_GITHUB_USERNAME"   # ваш логин GitHub
-REPO_NAME="mc-termux-server"       # название репозитория
-BRANCH="main"                      # ветка (main или master)
+REPO_USER="lclvv806-oss"
+REPO_NAME="MINSER"
+BRANCH="main"
 ```
 
-Эти значения используются только для того, чтобы `install.sh` знал, откуда
+Если вы делаете форк, замените эти три строки на свои — иначе скрипт не сможет
 скачать `mcserver.sh` и `tunnel.sh`.
 
 ### 2. Вставьте одну команду в Termux
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/USER/REPO/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/lclvv806-oss/MINSER/main/install.sh | bash
 ```
 
-Подставьте свой `USER/REPO` вместо `USER/REPO`. Что происходит дальше:
+Что происходит дальше:
 
 1. Проверяется менеджер пакетов (Termux → `pkg`)
 2. Ставятся `curl`, `wget`, `jq`, `openjdk-17`
@@ -272,13 +272,13 @@ git init
 git add .
 git commit -m "Initial commit: Termux Minecraft server manager with tunnels"
 git branch -M main
-git remote add origin https://github.com/USER/REPO.git
+git remote add origin https://github.com/lclvv806-oss/MINSER.git
 git push -u origin main
 ```
 
-После первого пуша не забудьте исправить `REPO_USER` и `REPO_NAME` в `install.sh`
-на свои значения, закоммитить и запушить ещё раз. Тогда ссылка на установку
-будет рабочей для всех желающих.
+Если вы делаете форк, не забудьте исправить `REPO_USER` и `REPO_NAME` в
+`install.sh` на свои значения, закоммитить и запушить ещё раз. Тогда ссылка на
+установку будет рабочей для всех желающих.
 
 ---
 
