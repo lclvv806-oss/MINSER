@@ -22,7 +22,7 @@
 8. [Куда всё сохраняется](#куда-всё-сохраняется)
 9. [Расширенные сценарии](#расширенные-сценарии)
 10. [Решение проблем](#решение-проблем)
-11. [Публикация на GitHub](#публикация-на-github)
+11. [Если вы делаете форк](#если-вы-делаете-форк)
 
 ---
 
@@ -185,7 +185,7 @@ LAN-адрес телефона работает только в том же Wi�
 ### Важные нюансы
 
 - Бесплатные туннели выдают **новый адрес при каждом перезапуске** — пересылайте его друзьям заново
-- При `online-mode=true` нужны Premium-аккаунты. для «пиратского» режима поставьте `online-mode=false` через пункт `7`
+- При `online-mode=true` нужны Premium-аккаунты. Для «пиратского» режима поставьте `online-mode=false` через пункт `7`
 - Termux не должен засыпать: отключите для него оптимизацию батареи; для долгой работы можно использовать `termux-wake-lock`
 - Файлы туннелей лежат в `~/mcserver/tunnel/`: бинарники, логи, `address.txt`, pid-файлы
 
@@ -197,7 +197,7 @@ LAN-адрес телефона работает только в том же Wi�
 ~/mcserver/
 ├── mcserver.sh          # менеджер (копия из репозитория)
 ├── tunnel.sh            # модуль туннелей
-├── config.cfg           # ядро, версия,ОЗУ, путь к java
+├── config.cfg           # ядро, версия, ОЗУ, путь к java
 ├── server.log           # лог фонового запуска
 ├── server.pid           # PID запущенного сервера
 ├── server/
@@ -264,21 +264,26 @@ cd ~/mcserver/server
 
 ---
 
-## Публикация на GitHub
+## Если вы делаете форк
+
+Репозиторий `lclvv806-oss/MINSER` уже готов к использованию — ничего пересоздавать
+не нужно. Если же вы хотите выложить копию под своим аккаунтом:
 
 ```bash
-cd mc-termux-server
-git init
-git add .
-git commit -m "Initial commit: Termux Minecraft server manager with tunnels"
-git branch -M main
-git remote add origin https://github.com/lclvv806-oss/MINSER.git
+git clone https://github.com/lclvv806-oss/MINSER.git
+cd MINSER
+
+# откройте install.sh и замените REPO_USER / REPO_NAME на свои
+git add install.sh
+git commit -m "Set my GitHub repo in installer"
+
+git remote remove origin
+git remote add origin https://github.com/ВАС/ВАШ_РЕПО.git
 git push -u origin main
 ```
 
-Если вы делаете форк, не забудьте исправить `REPO_USER` и `REPO_NAME` в
-`install.sh` на свои значения, закоммитить и запушить ещё раз. Тогда ссылка на
-установку будет рабочей для всех желающих.
+Без этого шага `install.sh` в вашем форке будет скачивать скрипты из оригинального
+репозитория.
 
 ---
 
